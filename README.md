@@ -11,6 +11,21 @@ mixed-integer linear and nonlinear programming and constraint programming,
 and has interval, list and set decision variables for scheduling and
 routing problems.
 
+> [!NOTE]
+> **Community binding.** This project is written and maintained by Aalok
+> Thakkar. It is not developed or supported by Hexaly. Report problems with
+> the binding on this repository's
+> [issue tracker](https://github.com/aalok-thakkar/ocaml-hexaly/issues),
+> not to Hexaly support.
+
+> [!WARNING]
+> **Without a Hexaly install, you get a mock, not the solver.** If the build
+> does not find Hexaly, it links a bundled mock backend so the package
+> still compiles and its tests run. The mock only brute-forces tiny models
+> and gives no indication of Hexaly's performance or results. Check
+> `Hexaly.backend ()`, or set `HEXALY_BACKEND=real` to make the build fail
+> instead of falling back. See [Installation](#installation).
+
 ```ocaml
 let opt = Hexaly.create () in
 let m   = Hexaly.model opt in
@@ -73,8 +88,9 @@ the mock unless `HEXALY_BACKEND=mock` is set.
 
 To link against the real solver:
 
-1. Install Hexaly from <https://www.hexaly.com/download> (free 30-day trial
-   or free academic license).
+1. Install Hexaly from <https://www.hexaly.com/download>. A free 30-day
+   trial is available, and Hexaly is free for academics
+   (<https://www.hexaly.com/signup>).
 2. Obtain a `license.dat` from your Hexaly account.
 3. Tell the build where Hexaly lives and where the license is:
    ```sh
