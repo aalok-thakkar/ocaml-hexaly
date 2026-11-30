@@ -5,6 +5,11 @@
     decision variables (interval, list, set) that distinguish it from
     classical MIP solvers.
 
+    This is a community binding, not developed or supported by Hexaly.
+
+    {b Without a Hexaly install, the build links a mock backend, not the
+    solver.} The mock only brute-forces tiny models. See {!val-backend}.
+
     {1 Quick start}
 
     {[
